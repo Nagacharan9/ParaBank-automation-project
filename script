@@ -1,0 +1,65 @@
+package myFirstProject;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class ParaBankPratice {
+	
+	public static void main(String[]args) throws InterruptedException {
+		//System.setProperties("webdriver.chrome.driver","C:\Users\chara\Downloads\chromedriver-win64 (1)\chromedriver-win64\chromedriver.exe\");
+		WebDriver driver=new ChromeDriver();
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		driver.get("https://parabank.parasoft.com/");
+		driver.manage().window().maximize();
+		driver.findElement(By.xpath("//input[@name='username']")).sendKeys("john");
+		driver.findElement(By.xpath("//input[@name='password']")).sendKeys("WRONG");
+		driver.findElement(By.xpath("//input[@class='button']")).click();
+		// Validate error message
+		if(driver.findElements(By.xpath("//p[@class='error']")).size() > 0) {
+		    System.out.println("Invalid login test passed");
+		} else {
+		    System.out.println("Invalid login test failed");
+		}
+
+		driver.findElement(By.xpath("//input[@name='username']")).sendKeys("john");
+		driver.findElement(By.xpath("//input[@name='password']")).sendKeys("demo");
+		if(driver.findElements(By.xpath("//input[@class='button']")).size() > 0) {
+		    System.out.println("Login button is present");
+		} 
+		else {
+		    System.out.println("Login button is NOT present");
+		}
+		driver.findElement(By.xpath("//input[@class='button']")).click();
+		driver.findElement(By.xpath("//a[@href=\'transfer.htm\']")).click();
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//input[@id=\'amount\']")).sendKeys("500");
+		Thread.sleep(3000);
+		
+		Select fromAccount = new Select(driver.findElement(By.id("fromAccountId")));
+		fromAccount.selectByVisibleText("13122");  // Replace with actual account number or visible text
+	
+		Select toAccount = new Select(driver.findElement(By.id("toAccountId")));
+		toAccount.selectByVisibleText("13011");  // Replace with actual account number or visible text
+		
+		driver.findElement(By.xpath("//input[@value=\'Transfer\']")).click();
+		if(driver.findElements(By.xpath("//h1[contains(text(),'Transfer Complete!')]")).size() > 0) {
+		    System.out.println(" Transfer was successful");
+		} else {
+		    System.out.println(" Transfer failed");
+		}
+		driver.findElement(By.xpath("//a[@href='logout.htm']")).click();
+		if (driver.findElement(By.name("username")).isDisplayed()) {
+		    System.out.println("Logout successful");
+		} else {
+		    System.out.println("Logout failed");
+		}
+
+
+		driver.quit();
+}
+}
